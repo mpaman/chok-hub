@@ -1,28 +1,27 @@
-/* ทิศทาง: หน้าเลือกด่านของเกม 8-bit ยามค่ำ — ใช้จานสี/ฟอนต์ชุดเดียวกับเว็บฟังเพลง ให้รู้สึกเป็นบ้านเดียวกัน
-   สีมีหน้าที่: amber = เพลง · lilac = วันลา · rose = เงิน · mint = พร้อม · amber กระพริบ = กำลังปลุก · coral = ติดต่อไม่ได้ */
+/* ทิศทาง: Dark/OLED ชุดเดียวกับเว็บฟังเพลง (ui-ux-pro-max, 2026-11-15) ให้รู้สึกเป็นบ้านเดียวกัน
+   สีมีหน้าที่: green = เพลง · indigo = วันลา · rose = เงิน · teal = พร้อม · amber กระพริบ = กำลังปลุก · red = ติดต่อไม่ได้ */
 :root {
-  --bg: #12101c;
-  --surface: #1d1b2e;
-  --surface-2: #2a2842;
-  --line: #2f2c48;
-  --line-strong: #474466;
-  --text: #f4f4f4;
-  --muted: #a3afc6;
-  --faint: #6b7896;
-  --amber: #feae34;
-  --amber-hover: #fee761;
-  --mint: #63c74d;
-  --coral: #e43b44;
-  --lilac: #2ce8f5;
-  /* ชมพู ENDESGA 32 สำหรับเว็บเงิน — ไม่ใช้ mint เพราะ mint คือสถานะ "พร้อม" อยู่แล้ว */
-  --rose: #f6757a;
-  --ink: #0b0a12;
+  --bg: #0f0f23;
+  --surface: #1b1b30;
+  --surface-2: #24243d;
+  --line: #2a2a45;
+  --line-strong: #3d3a6b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --green: #22c55e;
+  --indigo: #818cf8;
+  /* ชมพูสำหรับเว็บเงิน — ไม่ใช้ teal เพราะ teal คือสถานะ "พร้อม" อยู่แล้ว */
+  --rose: #fb7185;
+  --teal: #2dd4bf;
+  --amber: #fbbf24;
+  --red: #f87171;
 
-  --font-display: 'Pixelify Sans', 'Chakra Petch', sans-serif;
-  --font-ui: 'Chakra Petch', 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --font-display: 'Prompt', 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --font-ui: 'IBM Plex Sans Thai', system-ui, sans-serif;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --t-fast: 120ms;
+  --t-fast: 150ms;
   --t-med: 220ms;
 }
 
@@ -36,21 +35,20 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  /* เส้น scanline บางๆ + แสงอำพันมุมซ้ายบน ให้บรรยากาศจอเกมเก่า */
+  /* แสงเขียว/ม่วงจางๆ ที่มุม ให้พื้นไม่แบนแต่ไม่แย่งสายตาจากการ์ด */
   background:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
-    radial-gradient(900px 520px at 6% -10%, rgba(254, 174, 52, 0.12), transparent 65%),
-    radial-gradient(700px 480px at 100% 110%, rgba(44, 232, 245, 0.08), transparent 60%),
+    radial-gradient(900px 520px at 6% -10%, rgba(34, 197, 94, 0.1), transparent 65%),
+    radial-gradient(700px 480px at 100% 110%, rgba(129, 140, 248, 0.1), transparent 60%),
     var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
   line-height: 1.5;
 }
 
-:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
 .hub {
-  width: min(880px, 100%);
+  width: min(820px, 100%);
   margin: 0 auto;
   padding: clamp(32px, 7vw, 88px) 16px 48px;
 }
@@ -59,167 +57,147 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: clamp(28px, 5vw, 48px);
+  margin-bottom: clamp(28px, 5vw, 44px);
 }
 
+/* โลโก้เป็นภาพพิกเซล → คงความคมไว้ แต่กรอบมนแบบธีมใหม่ */
 .logo {
   width: 64px;
   height: 64px;
   image-rendering: pixelated;
-  border: 2px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 18px;
   background: var(--surface);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 12px 30px -12px rgba(239, 68, 68, 0.35);
 }
 
 .eyebrow {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: 0.24em;
-  color: var(--amber);
+  margin: 0 0 2px;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 h1 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.4rem, 1.4rem + 4vw, 3.8rem);
-  line-height: 1;
-  text-shadow: 3px 3px 0 var(--ink);
+  font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 .stages {
   display: grid;
-  gap: 18px;
+  gap: 14px;
 }
 
-/* การ์ดแต่ละด่าน — สีประจำด่านเก็บไว้ใน --accent ให้ขอบ/ไอคอน/ปุ่มใช้ร่วมกัน */
+/* การ์ดแต่ละเว็บ — สีประจำเว็บเก็บไว้ใน --accent ให้ไอคอน/ลูกศร/ขอบตอน hover ใช้ร่วมกัน */
 .stage {
-  --accent: var(--amber);
-  position: relative;
+  --accent: var(--green);
+  --accent-soft: rgba(34, 197, 94, 0.12);
   display: grid;
-  grid-template-columns: auto auto 1fr auto;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 18px;
-  padding: 20px 22px;
+  padding: 18px 20px;
   color: inherit;
   text-decoration: none;
-  background: linear-gradient(180deg, var(--surface-2), var(--surface));
-  border: 2px solid var(--line-strong);
-  border-left: 6px solid var(--accent);
-  border-radius: 6px;
-  box-shadow: 6px 6px 0 var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 20px 40px -28px rgba(0, 0, 0, 0.8);
   transition:
     transform var(--t-fast) var(--ease-out),
-    box-shadow var(--t-fast) var(--ease-out),
-    border-color var(--t-med) var(--ease-out);
+    border-color var(--t-med) var(--ease-out),
+    background-color var(--t-med) var(--ease-out);
 }
 
-.stage-leave { --accent: var(--lilac); }
-.stage-money { --accent: var(--rose); }
+.stage-leave { --accent: var(--indigo); --accent-soft: rgba(129, 140, 248, 0.12); }
+.stage-money { --accent: var(--rose); --accent-soft: rgba(251, 113, 133, 0.12); }
 
-/* เลื่อนการ์ดเข้าหาเงาเหมือนกดปุ่มเกม */
 .stage:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 var(--ink);
+  transform: translateY(-2px);
   border-color: var(--accent);
+  background: var(--surface-2);
 }
-.stage:active {
-  transform: translate(4px, 4px);
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.stage-no {
-  /* ความกว้างคงที่ ให้ไอคอนทุกการ์ดตรงแนวเดียวกัน (01 กับ 02 กว้างไม่เท่ากัน) */
-  width: 2ch;
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  color: var(--faint);
-  transition: color var(--t-med);
-}
-.stage:hover .stage-no { color: var(--accent); }
+.stage:active { transform: scale(0.99); }
 
 .stage-icon {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   color: var(--accent);
-  background: var(--bg);
-  border: 2px solid var(--line);
-  border-radius: 4px;
+  background: var(--accent-soft);
+  border-radius: 14px;
 }
-.stage-icon svg { width: 32px; height: 32px; }
+.stage-icon svg { width: 26px; height: 26px; }
 
 .stage-body {
   display: grid;
-  gap: 4px;
+  gap: 2px;
   min-width: 0;
 }
 
 .stage-title {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.45rem;
-  line-height: 1.2;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
 
 .stage-desc {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.93rem;
+  text-wrap: pretty;
 }
 
 .status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 4px;
-  font-size: 0.82rem;
+  margin-top: 6px;
+  font-size: 0.8rem;
   color: var(--muted);
 }
 
 .dot {
   width: 8px;
   height: 8px;
-  background: var(--mint);
-  box-shadow: 0 0 0 2px rgba(99, 199, 77, 0.2);
+  border-radius: 999px;
+  background: var(--teal);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
 }
-.status[data-status="waking"] .dot { background: var(--amber); animation: blink 0.9s steps(2) infinite; }
-.status[data-status="down"] .dot { background: var(--coral); box-shadow: 0 0 0 2px rgba(228, 59, 68, 0.2); }
+.status[data-status="waking"] .dot { background: var(--amber); box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18); animation: pulse 1s ease-in-out infinite; }
+.status[data-status="down"] .dot { background: var(--red); box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18); }
 
-.press {
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
-  color: var(--accent);
-  opacity: 0.55;
-  transition: opacity var(--t-med);
+/* ลูกศรขวา: บอกว่าการ์ดกดได้ ขยับนิดตอน hover */
+.go {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--faint);
+  transition: color var(--t-med), transform var(--t-fast) var(--ease-out), background-color var(--t-med);
 }
-.stage:hover .press,
-.stage:focus-visible .press { opacity: 1; animation: blink 1s steps(2) infinite; }
+.go svg { width: 20px; height: 20px; }
+.stage:hover .go,
+.stage:focus-visible .go { color: var(--accent); background: var(--accent-soft); transform: translateX(2px); }
 
 .hub-foot {
-  margin-top: 36px;
-  font-family: var(--font-display);
+  margin-top: 32px;
   color: var(--faint);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
-.blink { animation: blink 1.1s steps(2) infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
 
-@keyframes blink { 50% { opacity: 0; } }
-
-/* มือถือ: ย้ายเลขด่านกับป้าย PRESS ออก เหลือไอคอน + เนื้อหา ไม่ให้ล้นจอแคบ */
+/* มือถือ: ซ่อนลูกศร เหลือไอคอน + เนื้อหา ไม่ให้ล้นจอแคบ */
 @media (max-width: 560px) {
-  .stage {
-    grid-template-columns: auto 1fr;
-    gap: 14px;
-    padding: 16px;
-  }
-  .stage-no, .press { display: none; }
-  .stage-icon { width: 48px; height: 48px; }
-  .stage-title { font-size: 1.25rem; }
+  .stage { grid-template-columns: auto 1fr; gap: 14px; padding: 16px; }
+  .go { display: none; }
+  .stage-icon { width: 46px; height: 46px; }
+  .stage-title { font-size: 1.12rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
