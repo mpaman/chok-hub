@@ -1,205 +1,219 @@
-/* ทิศทาง: Dark/OLED ชุดเดียวกับเว็บฟังเพลง (ui-ux-pro-max, 2026-11-15) ให้รู้สึกเป็นบ้านเดียวกัน
-   สีมีหน้าที่: green = เพลง · indigo = วันลา · rose = เงิน · teal = พร้อม · amber กระพริบ = กำลังปลุก · red = ติดต่อไม่ได้ */
-:root {
-  --bg: #0f0f23;
-  --surface: #1b1b30;
-  --surface-2: #24243d;
-  --line: #2a2a45;
-  --line-strong: #3d3a6b;
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --faint: #64748b;
-  --green: #22c55e;
-  --indigo: #818cf8;
-  /* ชมพูสำหรับเว็บเงิน — ไม่ใช้ teal เพราะ teal คือสถานะ "พร้อม" อยู่แล้ว */
-  --rose: #fb7185;
-  --teal: #2dd4bf;
-  --amber: #fbbf24;
-  --red: #f87171;
+﻿:root {
+  color-scheme: light dark;
+  --paper: #f6f3ec;
+  --surface: #fffdf8;
+  --ink: #1f1d1a;
+  --muted: #625d54;
+  --line: #ddd6c8;
+  --ready: #38704d;
+  --waking: #926411;
+  --down: #a23b2a;
+  --music: #204882;
+  --music-soft: #e7eef9;
+  --music-detail: #d33b45;
+  --leave: #3f5a3c;
+  --leave-soft: #edf1e6;
+  --leave-detail: #b9ceaa;
+  --money: #1f3038;
+  --money-soft: #f8e9e9;
+  --money-detail: #fb6470;
+  --display: "Kanit", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --body: "IBM Plex Sans Thai", system-ui, sans-serif;
+}
 
-  --font-display: 'Prompt', 'IBM Plex Sans Thai', system-ui, sans-serif;
-  --font-ui: 'IBM Plex Sans Thai', system-ui, sans-serif;
-
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --t-fast: 150ms;
-  --t-med: 220ms;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171614;
+    --surface: #211f1c;
+    --ink: #ece7dc;
+    --muted: #bcb4a7;
+    --line: #413c34;
+    --ready: #9cbf8e;
+    --waking: #e0a84a;
+    --down: #f59684;
+    --music: #a7c4ed;
+    --music-soft: #263348;
+    --music-detail: #ff7880;
+    --leave: #b9ceaa;
+    --leave-soft: #2c3528;
+    --leave-detail: #546b48;
+    --money: #d3e0e5;
+    --money-soft: #3c292b;
+  }
 }
 
 * { box-sizing: border-box; }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 body {
   margin: 0;
   min-height: 100vh;
-  /* แสงเขียว/ม่วงจางๆ ที่มุม ให้พื้นไม่แบนแต่ไม่แย่งสายตาจากการ์ด */
-  background:
-    radial-gradient(900px 520px at 6% -10%, rgba(34, 197, 94, 0.1), transparent 65%),
-    radial-gradient(700px 480px at 100% 110%, rgba(129, 140, 248, 0.1), transparent 60%),
-    var(--bg);
-  color: var(--text);
-  font-family: var(--font-ui);
-  line-height: 1.5;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.55;
 }
 
-:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-
 .hub {
-  width: min(820px, 100%);
-  margin: 0 auto;
-  padding: clamp(32px, 7vw, 88px) 16px 48px;
+  width: min(100%, 70rem);
+  margin-inline: auto;
+  padding: clamp(28px, 6vw, 76px) clamp(16px, 4vw, 40px) 40px;
 }
 
 .hub-head {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: clamp(28px, 5vw, 44px);
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
 }
 
-/* โลโก้เป็นภาพพิกเซล → คงความคมไว้ แต่กรอบมนแบบธีมใหม่ */
 .logo {
-  width: 64px;
-  height: 64px;
-  image-rendering: pixelated;
-  border-radius: 18px;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
   background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line-strong), 0 12px 30px -12px rgba(239, 68, 68, 0.35);
+  image-rendering: pixelated;
 }
 
 .eyebrow {
   margin: 0 0 2px;
-  font-size: 0.85rem;
   color: var(--muted);
+  font-size: 0.9rem;
 }
 
 h1 {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.4rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font: 600 clamp(2.25rem, 1.6rem + 2vw, 3.5rem) / 1 var(--display);
 }
 
 .stages {
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
-/* การ์ดแต่ละเว็บ — สีประจำเว็บเก็บไว้ใน --accent ให้ไอคอน/ลูกศร/ขอบตอน hover ใช้ร่วมกัน */
+/* สีไอคอนอ้างจากเว็บปลายทาง ส่วนสีจุดสงวนไว้บอกสถานะ */
+.stage-music {
+  --accent: var(--music);
+  --accent-soft: var(--music-soft);
+  --icon-detail: var(--music-detail);
+}
+
+.stage-leave {
+  --accent: var(--leave);
+  --accent-soft: var(--leave-soft);
+  --icon-detail: var(--leave-detail);
+}
+
+.stage-money {
+  --accent: var(--money);
+  --accent-soft: var(--money-soft);
+  --icon-detail: var(--money-detail);
+}
+
 .stage {
-  --accent: var(--green);
-  --accent-soft: rgba(34, 197, 94, 0.12);
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 18px;
-  padding: 18px 20px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: clamp(12px, 3vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
   color: inherit;
   text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 20px 40px -28px rgba(0, 0, 0, 0.8);
-  transition:
-    transform var(--t-fast) var(--ease-out),
-    border-color var(--t-med) var(--ease-out),
-    background-color var(--t-med) var(--ease-out);
+  transition: border-color 150ms ease, transform 150ms ease;
 }
 
-.stage-leave { --accent: var(--indigo); --accent-soft: rgba(129, 140, 248, 0.12); }
-.stage-money { --accent: var(--rose); --accent-soft: rgba(251, 113, 133, 0.12); }
+@media (hover: hover) {
+  .stage:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
 
-.stage:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  background: var(--surface-2);
+  .stage:hover .go { background: var(--accent-soft); }
 }
-.stage:active { transform: scale(0.99); }
 
-.stage-icon {
+.stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.stage-icon,
+.go {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
   color: var(--accent);
-  background: var(--accent-soft);
-  border-radius: 14px;
 }
-.stage-icon svg { width: 26px; height: 26px; }
+
+.stage-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+
+.stage-icon svg { width: 30px; height: 30px; }
+
+.go {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.go svg { width: 16px; height: 16px; }
 
 .stage-body {
   display: grid;
-  gap: 2px;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
   min-width: 0;
 }
 
 .stage-title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.25rem;
-  line-height: 1.3;
+  font: 500 clamp(1.22rem, 1.05rem + 0.6vw, 1.5rem) / 1.3 var(--display);
 }
 
-.stage-desc {
-  color: var(--muted);
-  font-size: 0.93rem;
-  text-wrap: pretty;
-}
+.stage-desc { color: var(--muted); }
 
 .status {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: baseline;
   gap: 8px;
-  margin-top: 6px;
-  font-size: 0.8rem;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
   color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .dot {
-  width: 8px;
+  flex: 0 0 8px;
   height: 8px;
-  border-radius: 999px;
-  background: var(--teal);
-  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
-}
-.status[data-status="waking"] .dot { background: var(--amber); box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18); animation: pulse 1s ease-in-out infinite; }
-.status[data-status="down"] .dot { background: var(--red); box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18); }
-
-/* ลูกศรขวา: บอกว่าการ์ดกดได้ ขยับนิดตอน hover */
-.go {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  color: var(--faint);
-  transition: color var(--t-med), transform var(--t-fast) var(--ease-out), background-color var(--t-med);
-}
-.go svg { width: 20px; height: 20px; }
-.stage:hover .go,
-.stage:focus-visible .go { color: var(--accent); background: var(--accent-soft); transform: translateX(2px); }
-
-.hub-foot {
-  margin-top: 32px;
-  color: var(--faint);
-  font-size: 0.88rem;
+  border-radius: 50%;
+  background: var(--ready);
 }
 
-@keyframes pulse { 50% { opacity: 0.35; } }
+.status[data-status="waking"] .dot { background: var(--waking); }
+.status[data-status="down"] .dot { background: var(--down); }
 
-/* มือถือ: ซ่อนลูกศร เหลือไอคอน + เนื้อหา ไม่ให้ล้นจอแคบ */
-@media (max-width: 560px) {
-  .stage { grid-template-columns: auto 1fr; gap: 14px; padding: 16px; }
-  .go { display: none; }
-  .stage-icon { width: 46px; height: 46px; }
-  .stage-title { font-size: 1.12rem; }
+@media (min-width: 800px) {
+  .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    gap: 16px;
+  }
+
+  .stage-body { grid-column: 1 / -1; grid-row: 2; align-self: stretch; }
+  .go { grid-column: 2; grid-row: 1; width: 36px; height: 36px; }
+  .stage-icon { width: 56px; height: 56px; }
+  .status { margin-top: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .stage { transition: none; }
+  .stage:hover { transform: none; }
 }
