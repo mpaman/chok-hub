@@ -1,77 +1,97 @@
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ChokHub</title>
-  <meta name="description" content="รวมเว็บของ chok — ปฏิทินวันลาทีม ห้องฟังเพลงด้วยกัน และสมุดรายรับรายจ่าย" />
-  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)" />
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png" />
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChokHub — รวมเว็บของ chok</title>
+  <meta name="description" content="ฟังเพลงกับ chok ดูปฏิทินวันลาทีม และจดรายรับรายจ่ายจาก ChokHub">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ChokHub — รวมเว็บของ chok">
+  <meta property="og:description" content="ฟังเพลงด้วยกัน ดูวันลาของทีม และจดรายรับรายจ่าย">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191614" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="hub">
-    <header class="hub-head">
-      <img class="logo" src="img/spider-face.png" alt="" width="64" height="64" />
-      <div>
-        <p class="eyebrow">รวมเว็บของ chok</p>
-        <h1>ChokHub</h1>
-      </div>
+  <svg class="icon-defs" width="0" height="0" aria-hidden="true">
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <div class="hub" id="top">
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <img src="img/spider-face.png" width="32" height="32" alt="">
+        ChokHub
+      </a>
+      <a class="header-link" href="#apps">เว็บทั้งหมด</a>
     </header>
 
-    <nav class="stages" aria-label="เว็บทั้งหมด">
-      <!-- เว็บเพลงอยู่บน Render free ซึ่งหลับเมื่อไม่มีคนเข้า — hub.js ปลุกให้ตั้งแต่เปิดหน้านี้ -->
-      <a class="stage stage-music" href="https://listen-with-chok.onrender.com" data-wake="https://listen-with-chok.onrender.com/api/config">
+    <main class="landing">
+      <div class="intro">
+        <h1>รวมเว็บของ chok</h1>
+        <p>ฟังเพลงด้วยกัน ดูวันลาของทีม และจดรายรับรายจ่าย</p>
+        <a class="cta" href="#apps">
+          เลือกเว็บ
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <h2 class="apps-title">เว็บทั้งหมด</h2>
+      <!-- การ์ดนี้ส่งคำขอปลุก Render ตั้งแต่เปิด ChokHub เพื่อลดเวลารอเมื่อกดเข้าห้อง -->
+      <a class="stage stage-music" id="apps" href="https://listen-with-chok.onrender.com" data-wake="https://listen-with-chok.onrender.com/api/config"
+        aria-labelledby="music-title" aria-describedby="music-desc music-status">
         <span class="stage-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="4.5" fill="var(--icon-detail)"/><circle cx="12" cy="12" r="1.4" fill="var(--surface)"/><path d="M5.3 10a7 7 0 0 1 4.2-4.5m9.2 8.5a7 7 0 0 1-4.2 4.5" fill="none" stroke="var(--surface)" stroke-width="1.25" stroke-linecap="round"/></svg>
         </span>
-        <span class="stage-body">
-          <span class="stage-title">ฟังเพลงกับ chok</span>
-          <span class="stage-desc">เปิดเพลง YouTube ฟังพร้อมกันทั้งห้อง ทุกคนคุมคิวได้ มีลาน 3D ให้เดินเล่น</span>
-          <span class="status" data-status="waking" role="status">
-            <span class="dot" aria-hidden="true"></span><span class="status-text">กำลังปลุก server…</span>
-          </span>
+        <span class="stage-title" id="music-title">ฟังเพลงกับ chok</span>
+        <span class="stage-desc" id="music-desc">เปิดเพลง YouTube ฟังพร้อมกันทั้งห้อง ทุกคนคุมคิวได้ มีลาน 3D ให้เดินเล่น</span>
+        <span class="status" id="music-status" data-status="waking" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="status-text">กำลังปลุก server…</span>
         </span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <img class="stage-preview" src="img/previews/listen-together.webp" width="1160" height="720"
+          decoding="async" alt="หน้าค้นหาและคิวเพลงของเว็บฟังเพลงกับ chok">
+        <span class="stage-action" aria-hidden="true">เข้าห้องฟังเพลง <svg viewBox="0 0 24 24"><use href="#icon-arrow-up-right"/></svg></span>
       </a>
 
-      <a class="stage stage-leave" href="https://team-leave-beta.vercel.app">
+      <a class="stage stage-leave" href="https://team-leave-beta.vercel.app" aria-labelledby="leave-title" aria-describedby="leave-desc">
         <span class="stage-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3" fill="currentColor"/><path d="M3 10h18v8.5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="var(--icon-detail)"/><path d="M8 3v4m8-4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m8.5 15.5 2.3 2.3 4.7-4.7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <span class="stage-body">
-          <span class="stage-title">ปฏิทินวันลาทีม</span>
-          <span class="stage-desc">ลงวันลา ดูว่าใครลาวันไหน เตือนลาชนหรือเกินโควตา สรุปเข้า Teams ทุกเช้า</span>
-          <span class="status" data-status="ready">
-            <span class="dot" aria-hidden="true"></span><span class="status-text">พร้อมใช้งาน</span>
-          </span>
-        </span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="stage-title" id="leave-title">ปฏิทินวันลาทีม</span>
+        <span class="stage-desc" id="leave-desc">ลงวันลา ดูว่าใครลาวันไหน เตือนลาชนหรือเกินโควตา สรุปเข้า Teams ทุกเช้า</span>
+        <img class="stage-preview" src="img/previews/team-leave.webp" width="1160" height="720"
+          loading="lazy" decoding="async" alt="หน้าเข้าสู่ระบบปฏิทินวันลาทีม">
+        <span class="stage-action" aria-hidden="true">เปิดปฏิทินทีม <svg viewBox="0 0 24 24"><use href="#icon-arrow-up-right"/></svg></span>
       </a>
 
-      <!-- ชี้ root ไม่ใช่ /login — ยังไม่ล็อกอินเว็บจะเด้งไป /login เอง ล็อกอินอยู่แล้วเข้าภาพรวมได้ทันที -->
-      <a class="stage stage-money" href="https://money-tracker-zeta-ashen.vercel.app">
+      <!-- เข้าผ่าน root เพื่อให้ปลายทางพาไปหน้าที่ตรงกับสถานะล็อกอินเอง -->
+      <a class="stage stage-money" href="https://money-tracker-zeta-ashen.vercel.app" aria-labelledby="money-title" aria-describedby="money-desc">
         <span class="stage-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="m5 9 12.2-5a1.5 1.5 0 0 1 2.1 1.4V10Z" fill="var(--icon-detail)"/><rect x="2.5" y="8" width="19" height="12.5" rx="3" fill="currentColor"/><path d="M21.5 12h-5a2.5 2.5 0 0 0 0 5h5Z" fill="var(--icon-detail)"/><circle cx="17" cy="14.5" r="1" fill="currentColor"/></svg>
         </span>
-        <span class="stage-body">
-          <span class="stage-title">สมุดเงิน รายรับรายจ่าย</span>
-          <span class="stage-desc">จดรายรับรายจ่าย สรุปรายเดือนแยกหมวด ส่งสลิปเข้า LINE แล้วบันทึกให้เอง</span>
-          <span class="status" data-status="ready">
-            <span class="dot" aria-hidden="true"></span><span class="status-text">พร้อมใช้งาน</span>
-          </span>
-        </span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="stage-title" id="money-title">สมุดเงิน รายรับรายจ่าย</span>
+        <span class="stage-desc" id="money-desc">จดรายรับรายจ่าย สรุปรายเดือนแยกหมวด ส่งสลิปเข้า LINE แล้วบันทึกให้เอง</span>
+        <img class="stage-preview" src="img/previews/money-tracker.webp" width="1160" height="720"
+          loading="lazy" decoding="async" alt="หน้าเข้าสู่ระบบ Money Tracker">
+        <span class="stage-action" aria-hidden="true">เปิดสมุดเงิน <svg viewBox="0 0 24 24"><use href="#icon-arrow-up-right"/></svg></span>
       </a>
-    </nav>
-  </main>
+    </main>
 
+    <footer class="site-footer">
+      <a href="#top">กลับด้านบน</a>
+    </footer>
+  </div>
   <script src="hub.js" type="module"></script>
 </body>
 </html>
